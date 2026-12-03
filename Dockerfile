@@ -13,7 +13,7 @@ RUN sed -i "s/const CLIENT_BUILD_ID = 'development';/const CLIENT_BUILD_ID = '${
         -p:IncludeSourceRevisionInInformationalVersion=false
 
 # Runtime stage
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:bfd912c83295ce66d4b706ebb8541b9f14259b0e76fbb88b2751f58ce2399d2e AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a25e953272c5 AS runtime
 WORKDIR /app
 COPY --from=build /app/publish .
 EXPOSE 5180
