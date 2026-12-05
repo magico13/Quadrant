@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# On main, cancel superseded in-progress runs so only the latest commit builds.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref == 'refs/heads/main' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
